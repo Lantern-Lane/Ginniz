@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0D0A0B" />
+    <title>Ginniz — Beauty Studio &amp; Academy</title>
+    <meta
+      name="description"
+      content="Ginniz beauty studio and academy at SCO-4 A, Krishna Mandir Rd, Model Town Extn. Lashes, nails, makeup, and hairstyling. Open daily 10-7:30."
+    />
+    <meta property="og:title" content="Ginniz — Beauty Studio &amp; Academy" />
+    <meta
+      property="og:description"
+      content="Beauty studio and academy. Patient instructors for lashes, nails, makeup, and hairstyling. Rated 4.6 from 251 Google reviews."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./styles.css" />
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  </head>
+  <body data-mode="salon">
+    <!-- Top Bar: strict 3-zone contract -->
+    <header class="site-header" id="site-header">
+      <a href="#hero" class="brand-mark">Ginniz</a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#offer" class="nav-link">Offer</a>
+        <a href="#why" class="nav-link">Why Us</a>
+        <a href="#tryon" class="nav-link">Try-On</a>
+        <a href="#visit" class="nav-link">Visit</a>
+      </nav>
+      <button
+        type="button"
+        class="btn btn-gold header-cta"
+        data-open-enquiry
+      >
+        Book or enquire
+      </button>
+      <span class="scroll-progress" id="scroll-progress" aria-hidden="true"></span>
+    </header>
+
+    <main id="main-content">
+      <!-- 1. HERO: Full-screen procedural 3D nail bottle, brush & flowing ribbon -->
+      <section class="hero" id="hero" aria-label="Ginniz beauty studio and academy">
+        <div class="hero-stage" id="hero-stage" aria-hidden="true">
+          <div class="hero-ambient-glow"></div>
+          <div
+            class="hero-canvas-wrap"
+            id="hero-canvas-wrap"
+            data-testid="hero-canvas-wrap"
+          ></div>
+          <!-- Static art-directed SVG fallback if WebGL fails -->
+          <div class="hero-fallback" id="hero-fallback" hidden>
+            <svg
+              viewBox="0 0 360 480"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              class="fallback-bottle-svg"
+            >
+              <defs>
+                <linearGradient id="fbGold" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#F2DEB8" />
+                  <stop offset="50%" stop-color="#C8A064" />
+                  <stop offset="100%" stop-color="#8F6B3B" />
+                </linearGradient>
+                <linearGradient id="fbGlass" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#F6DCDA" stop-opacity="0.92" />
+                  <stop offset="55%" stop-color="#D79FA3" stop-opacity="0.95" />
+                  <stop offset="100%" stop-color="#9A6067" stop-opacity="0.98" />
+                </linearGradient>
+                <linearGradient id="fbCap" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#292224" />
+                  <stop offset="45%" stop-color="#0E0B0C" />
+                  <stop offset="100%" stop-color="#352B2D" />
+                </linearGradient>
+                <linearGradient id="fbRibbon" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#F3D6D3" stop-opacity="0.88" />
+                  <stop offset="50%" stop-color="#D9A8A7" stop-opacity="0.85" />
+                  <stop offset="100%" stop-color="#E6C9A2" stop-opacity="0.72" />
+                </linearGradient>
+              </defs>
+              <ellipse cx="180" cy="404" rx="88" ry="16" fill="#000" fill-opacity="0.48" />
+              <path
+                d="M44 316 C 88 228, 250 388, 316 202 C 334 152, 294 98, 240 124 C 194 146, 224 238, 126 278"
+                stroke="url(#fbRibbon)"
+                stroke-width="24"
+                stroke-linecap="round"
+                fill="none"
+              />
+              <rect x="116" y="236" width="128" height="158" rx="18" fill="url(#fbGlass)" stroke="#F5E3E0" stroke-opacity="0.45" stroke-width="2" />
+              <rect x="132" y="266" width="96" height="92" rx="4" fill="#130E10" fill-opacity="0.88" stroke="url(#fbGold)" stroke-width="1.2" />
+              <text x="180" y="309" text-anchor="middle" fill="#E8CEA0" font-family="Cormorant Garamond, serif" font-size="22" letter-spacing="4">GINNIZ</text>
+              <text x="180" y="330" text-anchor="middle" fill="#E9D6D4" font-family="DM Sans, sans-serif" font-size="7" letter-spacing="2.2">STUDIO &amp; ACADEMY</text>
+              <rect x="150" y="212" width="60" height="28" rx="4" fill="url(#fbGold)" />
+              <path d="M158 92 H202 L208 214 H152 L158 92 Z" fill="url(#fbCap)" stroke="#4C3E3E" stroke-width="1" />
+              <rect x="164" y="86" width="32" height="7" rx="3" fill="url(#fbGold)" />
+              <path d="M138 256 V374" stroke="#FFF4F2" stroke-opacity="0.38" stroke-width="5" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="hero-scrim"></div>
+        </div>
+
+        <div class="hero-content">
+          <div class="hero-top-meta">
+            <span class="kicker">Beauty studio and academy</span>
+          </div>
+
+          <div class="hero-bottom-block">
+            <h1 class="hero-title" id="hero-title">
+              <span class="hero-title-name">Ginniz</span>
+              <span class="hero-title-sub">Crafted beauty, calmly taught.</span>
+            </h1>
+
+            <p class="hero-meta-row">
+              <span>Google 4.6 from 251</span>
+              <span aria-hidden="true">·</span>
+              <span>Daily 10-7:30</span>
+            </p>
+
+            <div class="hero-actions">
+              <button
+                type="button"
+                class="btn btn-gold btn-lg"
+                data-open-enquiry
+              >
+                Book or enquire
+              </button>
+              <a href="#tryon" class="hero-text-link">
+                Try nail shades <span aria-hidden="true">&darr;</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-scroll-hint" id="hero-scroll-hint" aria-hidden="true">
+            <span class="scroll-hint-line"></span>
+            <span class="scroll-hint-text">Scroll</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. WHAT WE OFFER: Blush silk canvas, 3D tilt cards -->
+      <section class="section section-blush" id="offer" aria-labelledby="offer-heading">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <p class="kicker kicker-dark">What we offer</p>
+              <h2 class="section-title" id="offer-heading">Four signature disciplines.</h2>
+            </div>
+
+            <div class="mode-switch" role="tablist" aria-label="Choose Salon or Academy view">
+              <span class="mode-switch-thumb" aria-hidden="true"></span>
+              <button
+                type="button"
+                class="mode-tab is-active"
+                role="tab"
+                aria-selected="true"
+                data-mode-btn="salon"
+              >
+                Salon
+              </button>
+              <button
+                type="button"
+                class="mode-tab"
+                role="tab"
+                aria-selected="false"
+                data-mode-btn="academy"
+              >
+                Academy
+              </button>
+            </div>
+          </div>
+
+          <p class="section-lead reveal" id="offer-lead">
+            Appointment services for lashes, nails, makeup, and hairstyling at our studio on Krishna Mandir Rd.
+          </p>
+
+          <div class="offer-grid" id="offer-grid">
+            <!-- Card 1: Lashes -->
+            <article class="tilt-card reveal" data-tilt-card data-service="Lashes">
+              <div class="tilt-card-glare" aria-hidden="true"></div>
+              <div class="tilt-card-inner">
+                <div class="tilt-card-top">
+                  <span class="card-num">01</span>
+                  <svg class="card-emblem" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                    <path d="M6 22 C13 13, 27 13, 34 22" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" />
+                    <path d="M10 18 L8 11 M16 15 L15 8 M20 14 V7 M24 15 L25 8 M30 18 L32 11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+                    <circle cx="20" cy="24" r="2.2" fill="currentColor" />
+                  </svg>
+                </div>
+                <h3 class="tilt-card-title">Lashes</h3>
+                <p class="tilt-card-copy" data-offer-copy="Lashes">
+                  Tailored lash styling designed around eye shape, lift, and everyday comfort.
+                </p>
+                <span class="tilt-card-foot" data-offer-foot="Lashes">Salon service · Enquire for slots</span>
+              </div>
+            </article>
+
+            <!-- Card 2: Nails -->
+            <article class="tilt-card reveal" data-tilt-card data-service="Nails">
+              <div class="tilt-card-glare" aria-hidden="true"></div>
+              <div class="tilt-card-inner">
+                <div class="tilt-card-top">
+                  <span class="card-num">02</span>
+                  <svg class="card-emblem" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                    <rect x="13" y="18" width="14" height="16" rx="4" stroke="currentColor" stroke-width="1.35" />
+                    <path d="M16 18 V14 H24 V18" stroke="currentColor" stroke-width="1.2" />
+                    <path d="M17 6 H23 L24 14 H16 L17 6 Z" stroke="currentColor" stroke-width="1.35" />
+                    <path d="M16.5 27 H23.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <h3 class="tilt-card-title">Nails</h3>
+                <p class="tilt-card-copy" data-offer-copy="Nails">
+                  Clean cuticle care, balanced structure, and glossy finishes matched to your shade.
+                </p>
+                <span class="tilt-card-foot" data-offer-foot="Nails">Salon service · Enquire for slots</span>
+              </div>
+            </article>
+
+            <!-- Card 3: Makeup -->
+            <article class="tilt-card reveal" data-tilt-card data-service="Makeup">
+              <div class="tilt-card-glare" aria-hidden="true"></div>
+              <div class="tilt-card-inner">
+                <div class="tilt-card-top">
+                  <span class="card-num">03</span>
+                  <svg class="card-emblem" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                    <path d="M11 31 L27 15" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" />
+                    <path d="M25 13 C28 9, 32 8, 34 10 C32 13, 30 16, 27 17" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" />
+                    <circle cx="10" cy="32" r="1.8" fill="currentColor" />
+                    <path d="M9 12 C12 9, 16 10, 17 13" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <h3 class="tilt-card-title">Makeup</h3>
+                <p class="tilt-card-copy" data-offer-copy="Makeup">
+                  Soft, refined skin prep and balanced artistry built for natural light and cameras alike.
+                </p>
+                <span class="tilt-card-foot" data-offer-foot="Makeup">Salon service · Enquire for slots</span>
+              </div>
+            </article>
+
+            <!-- Card 4: Hairstyling -->
+            <article class="tilt-card reveal" data-tilt-card data-service="Hairstyling">
+              <div class="tilt-card-glare" aria-hidden="true"></div>
+              <div class="tilt-card-inner">
+                <div class="tilt-card-top">
+                  <span class="card-num">04</span>
+                  <svg class="card-emblem" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                    <path d="M10 31 C16 26, 13 17, 20 12 C25 8, 30 11, 28 17 C26 23, 20 22, 18 29" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" />
+                    <path d="M15 33 C22 29, 28 28, 32 23" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <h3 class="tilt-card-title">Hairstyling</h3>
+                <p class="tilt-card-copy" data-offer-copy="Hairstyling">
+                  Polished waves, sleek silhouettes, and lasting styling tailored to every occasion.
+                </p>
+                <span class="tilt-card-foot" data-offer-foot="Hairstyling">Salon service · Enquire for slots</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. WHY PEOPLE CHOOSE US: Obsidian canvas -->
+      <section class="section section-dark" id="why" aria-labelledby="why-heading">
+        <div class="container why-layout">
+          <div class="why-rating reveal">
+            <div class="rating-number" id="rating-number" aria-label="4.6 out of 5">4.6</div>
+            <div class="rating-stars" aria-hidden="true">
+              <svg viewBox="0 0 112 18" class="stars-svg">
+                <defs>
+                  <linearGradient id="partialStar">
+                    <stop offset="60%" stop-color="#D8B782" />
+                    <stop offset="60%" stop-color="#3C3234" />
+                  </linearGradient>
+                </defs>
+                <path d="M9 1l2.3 5 5.5.6-4 3.8 1 5.4L9 13.1 3.2 15.8l1-5.4-4-3.8 5.5-.6z" fill="#D8B782" />
+                <path d="M32 1l2.3 5 5.5.6-4 3.8 1 5.4-4.8-2.7-4.8 2.7 1-5.4-4-3.8 5.5-.6z" fill="#D8B782" />
+                <path d="M55 1l2.3 5 5.5.6-4 3.8 1 5.4-4.8-2.7-4.8 2.7 1-5.4-4-3.8 5.5-.6z" fill="#D8B782" />
+                <path d="M78 1l2.3 5 5.5.6-4 3.8 1 5.4-4.8-2.7-4.8 2.7 1-5.4-4-3.8 5.5-.6z" fill="#D8B782" />
+                <path d="M101 1l2.3 5 5.5.6-4 3.8 1 5.4-4.8-2.7-4.8 2.7 1-5.4-4-3.8 5.5-.6z" fill="url(#partialStar)" />
+              </svg>
+            </div>
+            <p class="rating-caption">Google rating from <span id="review-count" class="tabular">251</span> reviews</p>
+          </div>
+
+          <div class="why-copy">
+            <p class="kicker reveal">Why people choose us</p>
+            <h2 class="section-title section-title-light reveal" id="why-heading">
+              Patient instructors, every step of the way.
+            </h2>
+
+            <ol class="why-list">
+              <li class="why-item reveal">
+                <span class="why-idx">01</span>
+                <div>
+                  <h3 class="why-item-title">Calm, attentive instruction</h3>
+                  <p class="why-item-desc">
+                    Techniques across lashes, nails, makeup, and hairstyling are broken down patiently so each detail clicks.
+                  </p>
+                </div>
+              </li>
+              <li class="why-item reveal">
+                <span class="why-idx">02</span>
+                <div>
+                  <h3 class="why-item-title">Studio and academy under one roof</h3>
+                  <p class="why-item-desc">
+                    Book a personal salon appointment or enquire about learning directly inside an active beauty studio.
+                  </p>
+                </div>
+              </li>
+              <li class="why-item reveal">
+                <span class="why-idx">03</span>
+                <div>
+                  <h3 class="why-item-title">Consistent daily hours</h3>
+                  <p class="why-item-desc">
+                    Open daily from 10 to 7:30 at SCO-4 A, Krishna Mandir Rd, Model Town Extn.
+                  </p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. SIGNATURE INTERACTIVE FEATURE: Salon / Academy Switch + 3D Nail Colour Try-On -->
+      <section class="section section-velvet" id="tryon" aria-labelledby="tryon-heading">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <p class="kicker">Interactive studio</p>
+              <h2 class="section-title section-title-light" id="tryon-heading">
+                Try a shade on a 3D nail.
+              </h2>
+            </div>
+
+            <div class="mode-switch mode-switch-dark" role="tablist" aria-label="Switch between Salon and Academy enquiry">
+              <span class="mode-switch-thumb" aria-hidden="true"></span>
+              <button
+                type="button"
+                class="mode-tab is-active"
+                role="tab"
+                aria-selected="true"
+                data-mode-btn="salon"
+              >
+                Salon
+              </button>
+              <button
+                type="button"
+                class="mode-tab"
+                role="tab"
+                aria-selected="false"
+                data-mode-btn="academy"
+              >
+                Academy
+              </button>
+            </div>
+          </div>
+
+          <div class="tryon-grid">
+            <div class="nail-stage-col reveal">
+              <div class="nail-stage" id="nail-stage" data-testid="nail-stage">
+                <div class="nail-stage-glow" id="nail-stage-glow" aria-hidden="true"></div>
+                <div
+                  class="nail-canvas-wrap"
+                  id="nail-canvas-wrap"
+                  data-testid="nail-canvas-wrap"
+                ></div>
+                <div class="nail-dof-vignette" aria-hidden="true"></div>
+                <div class="nail-fallback" id="nail-fallback" hidden>
+                  <svg viewBox="0 0 260 320" class="fallback-nail-svg" aria-hidden="true">
+                    <path d="M84 310 C84 210, 90 132, 130 120 C170 132, 176 210, 176 310 Z" fill="#E6C6B8" />
+                    <path
+                      id="fallback-nail-plate"
+                      d="M100 182 C98 118, 108 42, 130 34 C152 42, 162 118, 160 182 C148 192, 112 192, 100 182 Z"
+                      fill="#E5B5B8"
+                      stroke="#FFF4F2"
+                      stroke-opacity="0.45"
+                      stroke-width="1.5"
+                    />
+                    <path d="M112 72 C110 108, 111 142, 114 166" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round" fill="none" />
+                  </svg>
+                </div>
+              </div>
+              <p class="nail-drag-caption">Drag left or right to inspect the finish</p>
+            </div>
+
+            <div class="tryon-controls reveal">
+              <div class="tryon-readout">
+                <p class="readout-label" id="tryon-mode-label">Salon appointment shade</p>
+                <h3 class="readout-shade" id="active-shade-name">Rose Petal</h3>
+                <p class="readout-finish" id="active-finish-label">Glossy finish</p>
+              </div>
+
+              <div class="swatch-group">
+                <p class="control-label">Select colour</p>
+                <div class="swatch-grid" id="swatch-grid" role="group" aria-label="Nail polish colours"></div>
+              </div>
+
+              <div class="finish-group">
+                <p class="control-label">Finish</p>
+                <div class="finish-tabs" role="tablist" aria-label="Nail polish finish">
+                  <button
+                    type="button"
+                    class="finish-tab is-active"
+                    role="tab"
+                    aria-selected="true"
+                    data-finish-btn="glossy"
+                  >
+                    Glossy
+                  </button>
+                  <button
+                    type="button"
+                    class="finish-tab"
+                    role="tab"
+                    aria-selected="false"
+                    data-finish-btn="pearl"
+                  >
+                    Pearl
+                  </button>
+                  <button
+                    type="button"
+                    class="finish-tab"
+                    role="tab"
+                    aria-selected="false"
+                    data-finish-btn="matte"
+                  >
+                    Matte
+                  </button>
+                </div>
+              </div>
+
+              <p class="tryon-mode-note" id="tryon-mode-note">
+                Pick a shade here and bring it straight into your salon booking enquiry.
+              </p>
+
+              <div class="tryon-action">
+                <button
+                  type="button"
+                  class="btn btn-gold btn-lg btn-block"
+                  data-open-enquiry
+                  data-enquiry-source="Nails"
+                >
+                  Book or enquire
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. VISIT US: Soft blush canvas -->
+      <section class="section section-blush visit-section" id="visit" aria-labelledby="visit-heading">
+        <div class="container visit-layout">
+          <div class="visit-info reveal">
+            <p class="kicker kicker-dark">Visit us</p>
+            <h2 class="section-title" id="visit-heading">Find Ginniz in Model Town Extn.</h2>
+
+            <dl class="visit-details">
+              <div class="visit-row">
+                <dt>Address</dt>
+                <dd>SCO-4 A, Krishna Mandir Rd, Model Town Extn</dd>
+              </div>
+              <div class="visit-row">
+                <dt>Hours</dt>
+                <dd>Daily 10-7:30</dd>
+              </div>
+              <div class="visit-row">
+                <dt>Phone</dt>
+                <dd class="tabular">78887 25121</dd>
+              </div>
+              <div class="visit-row">
+                <dt>Google</dt>
+                <dd class="tabular">4.6 from 251</dd>
+              </div>
+            </dl>
+
+            <div class="visit-actions">
+              <button type="button" class="btn btn-obsidian" data-open-enquiry>
+                Book or enquire
+              </button>
+              <a href="tel:+917888725121" class="btn btn-outline-dark">
+                Call
+              </a>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=SCO-4+A,+Krishna+Mandir+Rd,+Model+Town+Extn"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-outline-dark"
+              >
+                Directions
+              </a>
+            </div>
+          </div>
+
+          <div class="visit-plate reveal" aria-hidden="true">
+            <svg viewBox="0 0 360 280" fill="none" class="map-plate-svg">
+              <rect x="1" y="1" width="358" height="278" rx="18" fill="#130E10" stroke="#B68F59" stroke-opacity="0.45" />
+              <!-- Subtle geometric grid lines representing street rhythm -->
+              <path d="M0 78 H360 M0 156 H360 M0 226 H360" stroke="#D8B782" stroke-opacity="0.14" stroke-width="1" />
+              <path d="M74 0 V280 M180 0 V280 M284 0 V280" stroke="#D8B782" stroke-opacity="0.14" stroke-width="1" />
+              <path d="M24 196 L336 112" stroke="#EBC8C5" stroke-opacity="0.55" stroke-width="2" />
+              <path d="M126 24 L218 258" stroke="#D8B782" stroke-opacity="0.32" stroke-width="1.5" />
+              <circle cx="180" cy="153" r="30" stroke="#D8B782" stroke-opacity="0.35" stroke-width="1" />
+              <circle cx="180" cy="153" r="14" fill="#D8B782" fill-opacity="0.18" />
+              <circle cx="180" cy="153" r="5" fill="#EBC8C5" />
+              <text x="26" y="34" fill="#D8B782" font-family="DM Sans, sans-serif" font-size="10" letter-spacing="1.6">MODEL TOWN EXTN</text>
+              <text x="180" y="210" text-anchor="middle" fill="#F5E7E5" font-family="Cormorant Garamond, serif" font-size="22" letter-spacing="2">SCO-4 A</text>
+              <text x="180" y="232" text-anchor="middle" fill="#C9B4B1" font-family="DM Sans, sans-serif" font-size="11">Krishna Mandir Rd</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Slim Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-brand">Ginniz · Beauty studio and academy</p>
+        <p class="footer-note">Concept demo, not the official website</p>
+      </div>
+    </footer>
+
+    <!-- Fixed Bottom WhatsApp Action (always accessible on phone & desktop) -->
+    <div class="fixed-whatsapp-dock" id="whatsapp-dock">
+      <a
+        id="whatsapp-fixed-btn"
+        class="whatsapp-fixed-btn"
+        href="https://wa.me/917888725121"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Message Ginniz on WhatsApp"
+      >
+        <svg viewBox="0 0 24 24" fill="none" class="wa-icon" aria-hidden="true">
+          <path
+            d="M12 3a9 9 0 0 0-7.79 13.5L3 21l4.64-1.22A9 9 0 1 0 12 3Z"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M9.4 8.6c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.8 2.2.9 2.6.7 3.1.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3l-1.5-.7c-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8.9-.1.1-.3.2-.6.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.3 0-.5l-.7-1.6Z"
+            fill="currentColor"
+          />
+        </svg>
+        <span>WhatsApp</span>
+      </a>
+    </div>
+
+    <!-- Accessible Enquiry Modal (Book or enquire) -->
+    <dialog class="enquiry-dialog" id="enquiry-dialog" aria-labelledby="enquiry-title">
+      <div class="enquiry-sheet">
+        <div class="enquiry-head">
+          <div>
+            <p class="kicker">Ginniz</p>
+            <h2 class="enquiry-title" id="enquiry-title">Book or enquire</h2>
+          </div>
+          <button
+            type="button"
+            class="dialog-close"
+            id="dialog-close"
+            aria-label="Close enquiry sheet"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+
+        <form class="enquiry-form" id="enquiry-form">
+          <fieldset class="field-group">
+            <legend class="control-label">I am enquiring about</legend>
+            <div class="chip-row" id="modal-mode-row">
+              <button type="button" class="select-tab is-active" data-modal-mode="salon">Salon</button>
+              <button type="button" class="select-tab" data-modal-mode="academy">Academy</button>
+            </div>
+          </fieldset>
+
+          <fieldset class="field-group">
+            <legend class="control-label">Focus</legend>
+            <div class="chip-row chip-row-wrap" id="modal-service-row">
+              <button type="button" class="select-tab" data-modal-service="Lashes">Lashes</button>
+              <button type="button" class="select-tab is-active" data-modal-service="Nails">Nails</button>
+              <button type="button" class="select-tab" data-modal-service="Makeup">Makeup</button>
+              <button type="button" class="select-tab" data-modal-service="Hairstyling">Hairstyling</button>
+            </div>
+          </fieldset>
+
+          <div class="field-group" id="modal-shade-wrap">
+            <span class="control-label">Selected nail shade</span>
+            <p class="modal-shade-value" id="modal-shade-value">Rose Petal · Glossy</p>
+          </div>
+
+          <div class="field-group">
+            <label for="enquiry-name" class="control-label">Your name (optional)</label>
+            <input
+              type="text"
+              id="enquiry-name"
+              name="name"
+              class="text-input"
+              placeholder="e.g. Priya"
+              autocomplete="name"
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="enquiry-note" class="control-label">Preferred day or question (optional)</label>
+            <input
+              type="text"
+              id="enquiry-note"
+              name="note"
+              class="text-input"
+              placeholder="Open daily 10-7:30"
+            />
+          </div>
+
+          <div class="enquiry-preview">
+            <span class="control-label">Ready-to-send message</span>
+            <p class="preview-text" id="enquiry-preview-text"></p>
+          </div>
+
+          <div class="enquiry-actions">
+            <a
+              id="modal-whatsapp-link"
+              href="https://wa.me/917888725121"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-gold btn-lg btn-block"
+            >
+              WhatsApp
+            </a>
+            <a href="tel:+917888725121" class="btn btn-outline-light btn-lg">
+              Call
+            </a>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
